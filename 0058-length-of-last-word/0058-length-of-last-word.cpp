@@ -4,12 +4,10 @@ public:
         int i = s.length() - 1;
         int count = 0;
 
-        // Skip spaces at the end
         while (i >= 0 && s[i] == ' ') {
             i--;
         }
 
-        // Count the last word
         while (i >= 0 && s[i] != ' ') {
             count++;
             i--;
