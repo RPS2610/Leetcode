@@ -1,18 +1,14 @@
 class Solution {
 public:
     ListNode* deleteDuplicates(ListNode* head) {
-        
-        ListNode* current = head;
+        ListNode* temp = head;
 
-        while (current != NULL && current->next != NULL) {
-            
-            if (current->val == current->next->val) {
-                // Skip the duplicate node
-                current->next = current->next->next;
+        while (temp != NULL && temp->next != NULL) {
+            if (temp->val == temp->next->val) {
+                temp->next = temp->next->next;
             }
             else {
-                // Move to the next node
-                current = current->next;
+                temp = temp->next;
             }
         }
 
