@@ -1,20 +1,23 @@
 class Solution {
 public:
-    bool check(TreeNode* p, TreeNode* q) {
-        if (p == NULL && q == NULL)
+    bool isMirror(TreeNode* left, TreeNode* right) {
+        if (left == NULL && right == NULL) {
             return true;
+        }
 
-        if (p == NULL || q == NULL)
+        if (left == NULL || right == NULL) {
             return false;
+        }
 
-        if (p->val != q->val)
+        if (left->val != right->val) {
             return false;
+        }
 
-        return check(p->left, q->right) &&
-               check(p->right, q->left);
+        return isMirror(left->left, right->right) &&
+               isMirror(left->right, right->left);
     }
 
     bool isSymmetric(TreeNode* root) {
-        return check(root->left, root->right);
+        return isMirror(root->left, root->right);
     }
 };
