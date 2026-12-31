@@ -1,20 +1,17 @@
+
 class Solution {
 public:
-
     int height(TreeNode* root) {
-        if(root == NULL)
+        if (root == NULL)
             return 0;
 
-        int left = height(root->left);
-        int right = height(root->right);
+        int l = height(root->left);
+        int r = height(root->right);
 
-        if(left == -1 || right == -1)
+        if (l == -1 || r == -1 || abs(l - r) > 1)
             return -1;
 
-        if(abs(left - right) > 1)
-            return -1;
-
-        return 1 + max(left, right);
+        return 1 + max(l, r);
     }
 
     bool isBalanced(TreeNode* root) {
