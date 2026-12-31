@@ -1,21 +1,21 @@
+
 class Solution {
 public:
-    TreeNode* solve(vector<int>& nums, int low, int high) {
-        if (low > high) {
+    TreeNode* build(vector<int>& nums, int l, int r) {
+        if (l > r)
             return NULL;
-        }
 
-        int mid = low + (high - low) / 2;
+        int mid = l + (r - l) / 2;
 
         TreeNode* root = new TreeNode(nums[mid]);
 
-        root->left = solve(nums, low, mid - 1);
-        root->right = solve(nums, mid + 1, high);
+        root->left = build(nums, l, mid - 1);
+        root->right = build(nums, mid + 1, r);
 
         return root;
     }
 
     TreeNode* sortedArrayToBST(vector<int>& nums) {
-        return solve(nums, 0, nums.size() - 1);
+        return build(nums, 0, nums.size() - 1);
     }
 };
