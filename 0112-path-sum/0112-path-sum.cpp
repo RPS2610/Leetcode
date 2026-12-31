@@ -1,13 +1,16 @@
+
 class Solution {
 public:
     bool hasPathSum(TreeNode* root, int targetSum) {
         if (root == NULL)
             return false;
 
-        if (root->left == NULL && root->right == NULL)
-            return targetSum == root->val;
+        targetSum -= root->val;
 
-        return hasPathSum(root->left, targetSum - root->val) ||
-               hasPathSum(root->right, targetSum - root->val);
+        if (!root->left && !root->right)
+            return targetSum == 0;
+
+        return hasPathSum(root->left, targetSum) ||
+               hasPathSum(root->right, targetSum);
     }
 };
